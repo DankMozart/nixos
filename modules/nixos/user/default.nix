@@ -36,7 +36,7 @@ let
     home = {
       username = name;
       homeDirectory = "/home/${name}";
-      stateVersion = config.system.stateVersion;
+      stateVersion = mkDefault "25.11";
     };
     programs.home-manager.enable = true;
 

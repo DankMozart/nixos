@@ -9,7 +9,7 @@ in
   };
   config = lib.mkIf cfg.enable {
     programs.zsh = {
-      initExtra = ''
+      initContent = ''
         source ~/.p10k.zsh
         bindkey '^[[A' history-substring-search-up # or '\eOA'
         bindkey '^[[B' history-substring-search-down # or '\eOB'
@@ -33,7 +33,6 @@ in
       oh-my-zsh = {
         enable = true;
         plugins = [ "git" "history-substring-search"];
-        theme = "powerlevel10k";
       };
 
       plugins = [
@@ -47,11 +46,6 @@ in
     home.file.".p10k.zsh" = {
         enable = true;
         source = ./.p10k.zsh;
-    };
-    home.file.".zshrc" = {
-        enable = true;
-        source = ./.zshrc;
-        force = true;
     };
     home.sessionPath = [
       "/home/amadeus/.bun/bin:$PATH"

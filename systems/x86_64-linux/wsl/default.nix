@@ -9,6 +9,8 @@
         enable = true;
         defaultUser = "amadeus";
     };
+    
+    wsl.interop.register = true;
 
     rooting = {
         users.amadeus = {
@@ -37,7 +39,8 @@
         "nix-command"
         "flakes"
     ];
-
+    
+    
     programs.zsh.enable = true;
     programs.nix-ld.enable = true;
 

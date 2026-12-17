@@ -31,6 +31,7 @@ in
       restic
       rclone
       cachix
+      vim
     ];
 
     users.defaultUserShell = pkgs.zsh;

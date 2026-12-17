@@ -23,6 +23,8 @@ in
         clean = "sudo nix store gc";
         clean-build = "sudo nix store gc && sudo nixos-rebuild switch";
         check = "sudo nix flake check";
+	      nix-shell = "nix-shell --command 'exec zsh'";
+        nix-develop = "nix develop -c zsh";
       };
 
       history = {

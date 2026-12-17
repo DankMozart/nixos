@@ -32,6 +32,7 @@ in
       rclone
       cachix
       vim
+      nixfmt
     ];
 
     users.defaultUserShell = pkgs.zsh;

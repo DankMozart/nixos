@@ -137,5 +137,7 @@ in
     home-manager.extraSpecialArgs = {
       systemConfig = config;
     };
+    programs.ssh.startAgent = true;
   };
+
 }

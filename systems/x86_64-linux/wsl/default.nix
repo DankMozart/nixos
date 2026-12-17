@@ -10,7 +10,10 @@
         defaultUser = "amadeus";
     };
     
-    wsl.interop.register = true;
+    wsl.interop = {
+	register = true;
+	includePath = true;
+    };
 
     rooting = {
         users.amadeus = {
@@ -24,7 +27,13 @@
         };
 
         packages.utils.core.enable = true;
+        packages.virtualisation.docker = {
+            enable = true;
+            users = [ "amadeus" ];
+        };
     };
+
+    services.openssh.enable = true;
 
     networking = {
         hostName = "wsl";

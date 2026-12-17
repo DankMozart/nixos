@@ -1,5 +1,10 @@
-# Enable the Nvidia Drivers 
-{ config, lib, pkgs, ... }:
+# Enable the Nvidia Drivers
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 with lib;
 with lib.types;
@@ -15,19 +20,19 @@ in
     hardware.graphics = {
       enable = true;
       extraPackages = with pkgs; [
-      libva-vdpau-driver
+        libva-vdpau-driver
         libvdpau-va-gl
       ];
       extraPackages32 = with pkgs.pkgsi686Linux; [
-      libva-vdpau-driver 
+        libva-vdpau-driver
       ];
     };
-    environment.systemPackages = with pkgs;[
+    environment.systemPackages = with pkgs; [
       nvtopPackages.nvidia
     ];
     services.xserver.videoDrivers = [ "nvidia" ];
     hardware.nvidia = {
-      #Sets the Nvidia Driver thing 
+      #Sets the Nvidia Driver thing
       package = config.boot.kernelPackages.nvidiaPackages.stable;
       #Required as per https://nixos.wiki/wiki/Nvidia
       modesetting.enable = true;

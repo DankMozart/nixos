@@ -1,4 +1,10 @@
-{ options, config, lib, pkgs, ... }:
+{
+  options,
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.rooting.zsh;
 in
@@ -23,7 +29,7 @@ in
         clean = "sudo nix store gc";
         clean-build = "sudo nix store gc && sudo nixos-rebuild switch";
         check = "sudo nix flake check";
-	      nix-shell = "nix-shell --command 'exec zsh'";
+        nix-shell = "nix-shell --command 'exec zsh'";
         nix-develop = "nix develop -c zsh";
       };
 
@@ -34,26 +40,29 @@ in
 
       oh-my-zsh = {
         enable = true;
-        plugins = [ "git" "history-substring-search"];
+        plugins = [
+          "git"
+          "history-substring-search"
+        ];
       };
 
       plugins = [
         {
-            name = "powerlevel10k";
-            src = pkgs.zsh-powerlevel10k;
-            file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+          name = "powerlevel10k";
+          src = pkgs.zsh-powerlevel10k;
+          file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
         }
       ];
     };
     home.file.".p10k.zsh" = {
-        enable = true;
-        source = ./.p10k.zsh;
+      enable = true;
+      source = ./.p10k.zsh;
     };
     home.sessionPath = [
       "/home/amadeus/.bun/bin:$PATH"
     ];
     home.packages = with pkgs; [
-        zsh-powerlevel10k
+      zsh-powerlevel10k
     ];
   };
 }

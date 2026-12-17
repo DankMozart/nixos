@@ -5,11 +5,10 @@
 { config, pkgs, ... }:
 
 {
-   imports =
-     [
-       # Include the results of the hardware scan.
-       ./hardware-configuration.nix
-     ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   rooting = {
     display = {
@@ -42,7 +41,7 @@
     LC_PAPER = "de_DE.UTF-8";
     LC_TELEPHONE = "de_DE.UTF-8";
     LC_TIME = "de_DE.UTF-8";
-};
+  };
 
   # boerg = {
   #   packages = {
@@ -91,7 +90,6 @@
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
 
-
   ### Move to nixos option!!!
   # Enable the X11 windowing system.
   services.xserver.enable = true;
@@ -135,11 +133,11 @@
   programs.firefox.enable = true;
 
   programs.steam = {
-      enable = true;
-      remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-      dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-      localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
-  };	
+    enable = true;
+    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
+    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+    localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+  };
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;

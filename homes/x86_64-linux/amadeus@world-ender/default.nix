@@ -1,4 +1,4 @@
-{...}:
+{ ... }:
 {
-    rooting.zsh.enable = true;
+  rooting.zsh.enable = true;
 }

@@ -19,6 +19,7 @@ in
         source ~/.p10k.zsh
         bindkey '^[[A' history-substring-search-up # or '\eOA'
         bindkey '^[[B' history-substring-search-down # or '\eOB'
+        fastfetch
       '';
       enable = true;
       enableCompletion = true;

@@ -55,6 +55,10 @@
     "flakes"
   ];
 
+  environment.systemPackages = with pkgs; [
+    fastfetch
+  ];
+
   programs.zsh.enable = true;
   programs.nix-ld.enable = true;
 
